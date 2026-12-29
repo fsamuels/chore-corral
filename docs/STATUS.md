@@ -2,7 +2,9 @@
 
 Current state of the project. Update this as work progresses — it should always reflect reality, not intent.
 
-**Last updated:** 2026-11-21 (sdlc plugin self-heal hook)
+**Last updated:** 2026-12-29 (`auth_users_exposed` advisor fix)
+
+**Fix: `auth_users_exposed` security advisor on `farm_member_profiles` (2026-12-29).** The `auth.users` join moved into `private.farm_member_profiles()`, with the public view now `security_invoker` over it (`supabase/migrations/20261229120000_member_profiles_private_function.sql`; see DECISIONS.md). No app or type changes. Verified locally with Supabase's published lint query (flags the old view, not the new one) and role-based access checks. Not yet applied to the hosted project.
 
 **sdlc plugin self-heal hook (2026-11-21).** The shared `sdlc` plugin sometimes fails to install on a fresh cloud session without any error, which leaves no `/sdlc:*` skills and no docs-before-PR check. sdlc-standards 0.6.0 made vendoring its fix the first step of adopting the plugin, and this repo had skipped it. `scripts/ensure-sdlc-plugin.sh` is a verbatim copy of the standard's `plugins/sdlc/scripts/ensure-installed.sh`, run by a `SessionStart` hook in `.claude/settings.json`. It does nothing when the plugin is already installed; otherwise it adds the marketplace and installs the plugin. A plugin it installs only becomes usable after `/reload-plugins` or in the next session.
 
