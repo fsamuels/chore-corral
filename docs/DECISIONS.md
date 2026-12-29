@@ -518,3 +518,9 @@ Daylight left (added 2026-11-24) is derived from the same computed sunset and th
 - A sun-times web API (e.g. sunrise-sunset.org): adds a network dependency, a failure mode and a third party that learns the user's location, for no accuracy the pill needs.
 - An npm package (e.g. suncalc): roughly the same formula as a dependency; the formula is about 30 lines and is tested against reference times.
 - Asking for location on every Home load: a decorative pill would bring up the browser prompt with no context, and some browsers re-ask on every dismissal.
+
+## `auth.users` is read through a private function, not an owner-rights view (2026-12-29)
+
+Supabase's security advisor flagged `farm_member_profiles` (`auth_users_exposed`): an owner-rights view in the API-exposed `public` schema joining `auth.users`. Access was already limited to signed-in members of the same farm, but the view's `where` clause was the only guard. The join now lives in `private.farm_member_profiles()` (`security definer`, empty `search_path`), and the public view is `security_invoker` over it, so name and columns are unchanged.
+
+A `public.profiles` table synced by trigger was the other option. It was rejected again for the same reason as before: a second copy of auth data to keep in sync.
