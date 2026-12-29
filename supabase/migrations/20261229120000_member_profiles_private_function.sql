@@ -11,9 +11,9 @@
 
 create schema if not exists private;
 revoke all on schema private from public, anon;
-grant usage on schema private to authenticated;
+grant usage on schema private to authenticated, service_role;
 
-create function private.farm_member_profiles()
+create or replace function private.farm_member_profiles()
 returns table (
   farm_id uuid,
   user_id uuid,
@@ -49,7 +49,9 @@ as $$
 $$;
 
 revoke all on function private.farm_member_profiles() from public, anon;
-grant execute on function private.farm_member_profiles() to authenticated;
+-- service_role has no auth.uid(), so it gets no rows rather than an error.
+grant execute on function private.farm_member_profiles()
+  to authenticated, service_role;
 
 drop view if exists public.farm_member_profiles;
 

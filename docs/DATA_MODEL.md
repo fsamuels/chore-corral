@@ -352,7 +352,7 @@ RLS is plain owner-only (`user_id = auth.uid()`) — the only table in the schem
 
 ### `farm_member_profiles`
 
-Not a table — a view joining `farm_memberships` to `auth.users`, exposing just enough of `auth.users` (id, email, Google profile name and picture) to attribute `activity_log` entries and task completions to a person, plus the membership's `role`. `auth.users` itself is never exposed directly via PostgREST.
+Not a table — a view over `farm_memberships` and `auth.users`, exposing just enough of `auth.users` (id, email, Google profile name and picture) to attribute `activity_log` entries and task completions to a person, plus the membership's `role`. `auth.users` itself is never exposed directly via PostgREST.
 
 | Column         | Type             | Notes                                                                                                                                                                                                                                                                         |
 | -------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
